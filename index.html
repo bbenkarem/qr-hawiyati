@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QR هويتي — تحويل الإيميل وحسابات التواصل والهاتف إلى رمز QR</title>
+  <meta name="description" content="تطبيق ويب عربي سريع ومجاني لتحويل البريد الإلكتروني، فيسبوك، تويتر (X)، رقم الهاتف، واتساب، وجميع بياناتك إلى رموز QR عالية الدقة أو بطاقة رقمية موحدة vCard." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar no-print">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            <path d="M14 14h3v3h-3z"></path>
+            <path d="M20 14v3"></path>
+            <path d="M14 20h7"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>QR هويتي</h1>
+          <p>رمز QR واحد يأخذك إلى جميع منصاتك وحساباتك ومعلومات تواصلك</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-soft" id="openCollectionBtn" aria-controls="collectionSection">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          <span>مجموعتي</span>
+          <span class="badge" id="collectionCount">0</span>
+        </button>
+
+        <button type="button" class="btn btn-icon" id="themeToggle" title="تبديل المظهر الفاتح والداكن" aria-label="تبديل المظهر الفاتح والداكن">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Type Selector Tabs -->
+    <nav class="type-nav no-print" aria-label="أنواع رموز QR">
+      <div class="type-tabs" id="typeTabs" role="tablist"></div>
+    </nav>
+
+    <!-- Main Workspace -->
+    <main class="workspace no-print">
+      <!-- Form Column -->
+      <section class="panel form-panel" aria-label="إدخال البيانات وتخصيص الرمز">
+        <div class="panel-header">
+          <div>
+            <h2 id="activeTypeTitle">البطاقة الرقمية الشاملة</h2>
+            <p id="activeTypeDesc">اجمع الاسم والهاتف والبريد وحسابات التواصل في رمز QR واحد يحفظها مباشرة في الهاتف.</p>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="resetFormBtn">مسح الحقول</button>
+        </div>
+
+        <form id="qrForm" class="qr-form" autocomplete="off" novalidate></form>
+
+        <!-- Single Hub Export CTA (shown on hub tab) -->
+        <div class="batch-callout" id="hubCallout">
+          <div class="batch-callout-text">
+            <strong>اجعل الرمز الواحد يعمل من أي هاتف في العالم</strong>
+            <span>نزّل صفحتك الجاهزة <code>my-card.html</code> وارفعها مجاناً على أي استضافة (مثل Netlify Drop أو GitHub Pages)، ثم الصق رابطها في الخانة أعلاه لتحصل على رمز QR واحد قصير ودائم.</span>
+          </div>
+          <div class="hub-callout-actions">
+            <button type="button" class="btn btn-accent btn-sm" id="exportHubHtmlBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              تحميل صفحة my-card.html
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" id="openHubPreviewBtn">معاينة الصفحة</button>
+          </div>
+        </div>
+
+        <!-- Batch Generate CTA (optional, shown on vCard tab only) -->
+        <div class="batch-callout hidden" id="batchCallout">
+          <div class="batch-callout-text">
+            <strong>أو أنشئ رموزاً منفصلة اختيارياً</strong>
+            <span>إذا احتجت رمزاً مستقلاً لكل حقل بجانب البطاقة الموحدة، يمكنك توليدها كلها وحفظها في مجموعتك.</span>
+          </div>
+          <button type="button" class="btn btn-soft btn-sm" id="generateAllBtn">توليد رموز منفصلة</button>
+        </div>
+
+        <!-- Customization Accordion -->
+        <details class="customizer" id="customizerDetails">
+          <summary class="customizer-summary">
+            <span class="customizer-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
+                <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
+                <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
+                <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle>
+                <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
+              </svg>
+              تخصيص الشكل والألوان والشعار
+            </span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </summary>
+
+          <div class="customizer-body">
+            <!-- Color Presets -->
+            <div class="field-group">
+              <label class="field-label">ألوان جاهزة</label>
+              <div class="palette-row" id="paletteRow"></div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label class="field-label" for="fgColor">لون الرمز</label>
+                <div class="color-input">
+                  <input type="color" id="fgColor" value="#0f172a" />
+                  <input type="text" id="fgColorHex" value="#0f172a" dir="ltr" maxlength="7" aria-label="كود لون الرمز" />
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="bgColor">لون الخلفية</label>
+                <div class="color-input">
+                  <input type="color" id="bgColor" value="#ffffff" />
+                  <input type="text" id="bgColorHex" value="#ffffff" dir="ltr" maxlength="7" aria-label="كود لون الخلفية" />
+                </div>
+              </div>
+            </div>
+
+            <div class="contrast-warning hidden" id="contrastWarning" role="alert">
+              التباين بين اللونين منخفض وقد يصعب على الكاميرا قراءة الرمز. يُفضّل استخدام رمز داكن على خلفية فاتحة.
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label class="field-label" for="dotStyle">شكل النقاط</label>
+                <select id="dotStyle" class="input">
+                  <option value="square">مربعات كلاسيكية</option>
+                  <option value="rounded" selected>حواف ناعمة</option>
+                  <option value="dots">دوائر عصرية</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="frameStyle">الإطار والتسمية</label>
+                <select id="frameStyle" class="input">
+                  <option value="none">بدون إطار</option>
+                  <option value="bottom" selected>إطار سفلي أنيق</option>
+                  <option value="full">إطار كامل</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="frameText">نص التسمية أسفل الرمز</label>
+              <input type="text" id="frameText" class="input" placeholder="مثال: امسح للتواصل معي" maxlength="40" />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">الشعار في منتصف الرمز</label>
+              <div class="segmented" role="radiogroup" aria-label="نوع الشعار">
+                <button type="button" class="seg-btn active" data-logo-mode="auto">أيقونة تلقائية</button>
+                <button type="button" class="seg-btn" data-logo-mode="none">بدون شعار</button>
+                <button type="button" class="seg-btn" data-logo-mode="custom">رفع صورة</button>
+              </div>
+              <div class="upload-row hidden" id="logoUploadRow">
+                <input type="file" id="logoFileInput" accept="image/png,image/jpeg,image/webp,image/svg+xml" />
+                <button type="button" class="btn btn-ghost btn-sm" id="clearLogoBtn">إزالة</button>
+              </div>
+            </div>
+
+            <div class="form-grid-3">
+              <div class="field-group">
+                <label class="field-label" for="ecLevel">تصحيح الأخطاء</label>
+                <select id="ecLevel" class="input">
+                  <option value="L">L (7%)</option>
+                  <option value="M">M (15%)</option>
+                  <option value="Q" selected>Q (25%)</option>
+                  <option value="H">H (30%)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="qrMargin">الهامش</label>
+                <select id="qrMargin" class="input">
+                  <option value="2">صغير</option>
+                  <option value="4" selected>متوسط</option>
+                  <option value="6">كبير</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="exportSize">دقة التنزيل</label>
+                <select id="exportSize" class="input">
+                  <option value="512">512 px</option>
+                  <option value="1024" selected>1024 px</option>
+                  <option value="2048">2048 px</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- Preview Column -->
+      <aside class="panel preview-panel" aria-label="معاينة رمز QR وتنزيله">
+        <div class="preview-header">
+          <span class="pill" id="previewTypeBadge">بطاقة شاملة</span>
+          <span class="status-dot" id="qualityIndicator">جاهز للمسح</span>
+        </div>
+
+        <div class="preview-stage">
+          <div class="qr-frame-box" id="qrFrameBox">
+            <canvas id="qrCanvas" width="600" height="600" aria-label="رمز QR الناتج"></canvas>
+            <div class="qr-empty hidden" id="qrEmptyState">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                <path d="M14 14h3v3h-3zM20 14v6M14 20h3"></path>
+              </svg>
+              <p>أدخل البيانات لتوليد رمز QR مباشرة</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="qr-meta" id="qrMeta">
+          <span id="metaBytes">0 بايت</span>
+          <span class="sep">•</span>
+          <span id="metaVersion">إصدار -</span>
+          <span class="sep">•</span>
+          <span id="metaEC">تصحيح Q</span>
+        </div>
+
+        <div class="action-grid">
+          <button type="button" class="btn btn-primary" id="downloadPngBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            تحميل PNG
+          </button>
+          <button type="button" class="btn btn-outline" id="downloadSvgBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <path d="M9 15l2 2 4-4"></path>
+            </svg>
+            تحميل SVG
+          </button>
+        </div>
+
+        <div class="action-row-secondary">
+          <button type="button" class="btn btn-soft btn-sm" id="copyImageBtn">نسخ الصورة</button>
+          <button type="button" class="btn btn-soft btn-sm" id="copyHubUrlBtn">نسخ الرابط</button>
+          <button type="button" class="btn btn-soft btn-sm" id="saveToCollectionBtn">حفظ في مجموعتي</button>
+          <button type="button" class="btn btn-soft btn-sm" id="printSingleBtn">طباعة</button>
+          <button type="button" class="btn btn-soft btn-sm" id="downloadVcfBtn">تحميل VCF</button>
+        </div>
+
+        <!-- Localhost / file:// Honest Notice -->
+        <div class="hub-notice hidden" id="hubLocalNotice" role="note">
+          <strong>تنبيه مهم قبل الطباعة:</strong> الرابط الحالي محلي ولا يفتح من كاميرا هاتف آخر. استخدم زر <strong>«تحميل صفحة my-card.html»</strong> وارفعها على استضافة مجانية، ثم الصق الرابط العام للحصول على كود واحد يعمل لدى الجميع.
+        </div>
+
+        <!-- Card Preview (shown for vCard) -->
+        <div class="vcard-preview hidden" id="vcardPreview"></div>
+
+        <!-- Payload Inspector -->
+        <details class="payload-details">
+          <summary>عرض البيانات المشفّرة داخل الرمز</summary>
+          <div class="payload-box">
+            <pre id="payloadText" dir="ltr"></pre>
+            <button type="button" class="btn btn-ghost btn-sm" id="copyPayloadBtn">نسخ النص</button>
+          </div>
+        </details>
+      </aside>
+    </main>
+
+    <!-- Saved Collection Section -->
+    <section class="collection-section no-print" id="collectionSection" aria-label="مجموعتي المحفوظة من رموز QR">
+      <div class="collection-header">
+        <div>
+          <h2>مجموعتي المحفوظة</h2>
+          <p>احتفظ بجميع رموزك (الإيميل، الهاتف، فيسبوك، تويتر، البطاقة الشاملة) واطبعها أو نزّلها متى شئت. تُحفظ محلياً في متصفحك.</p>
+        </div>
+        <div class="collection-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="printCollectionBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 6 2 18 2 18 9"></polyline>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+            طباعة الكل في ورقة واحدة
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm danger-text" id="clearCollectionBtn">حذف الكل</button>
+        </div>
+      </div>
+
+      <div class="collection-grid" id="collectionGrid"></div>
+      <div class="collection-empty" id="collectionEmpty">
+        <p>لا توجد رموز محفوظة بعد. اضغط على <strong>"حفظ في مجموعتي"</strong> أو <strong>"توليد رموز للجميع"</strong> لجمع كل رموزك هنا.</p>
+      </div>
+    </section>
+
+    <footer class="footer no-print">
+      <p>يعمل التطبيق بالكامل داخل متصفحك — بياناتك الخاصة لا تغادر جهازك أبداً.</p>
+    </footer>
+  </div>
+
+  <!-- Print Sheet Area (visible only when printing) -->
+  <div class="print-area" id="printArea" aria-hidden="true"></div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container no-print" id="toastContainer" aria-live="polite"></div>
+
+  <script src="vendor/qrcode.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
